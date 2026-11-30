@@ -30,7 +30,7 @@ concurrency:
 jobs:
   tests:
     name: Tests
-    uses: agusgonzaleznic/github-reusable-workflows/.github/workflows/python-tests.yml@bdbc2d808e6b020d8088a84722234b5e44d2cc7e # v1.13.0
+    uses: agusgonzaleznic/github-reusable-workflows/.github/workflows/python-tests.yml@955e71439324eece3f638134149ab208cb4a9b5d # v1.15.0
     permissions:
       contents: read
     with:
@@ -45,7 +45,7 @@ jobs:
   # Fails when the tag differs from the version in dvdtoplex/__init__.py.
   build:
     name: Package build
-    uses: agusgonzaleznic/github-reusable-workflows/.github/workflows/python-build.yml@bdbc2d808e6b020d8088a84722234b5e44d2cc7e # v1.13.0
+    uses: agusgonzaleznic/github-reusable-workflows/.github/workflows/python-build.yml@955e71439324eece3f638134149ab208cb4a9b5d # v1.15.0
     permissions:
       contents: read
     with:
@@ -55,7 +55,7 @@ jobs:
   release:
     name: Release
     needs: [tests, build]
-    uses: agusgonzaleznic/github-reusable-workflows/.github/workflows/github-release.yml@bdbc2d808e6b020d8088a84722234b5e44d2cc7e # v1.13.0
+    uses: agusgonzaleznic/github-reusable-workflows/.github/workflows/github-release.yml@955e71439324eece3f638134149ab208cb4a9b5d # v1.15.0
     permissions:
       contents: write
     with:

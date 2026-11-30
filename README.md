@@ -66,7 +66,7 @@ flowchart TD
 Here is the sample disc (see [your first run](#-your-first-run)) after a full run through the
 plugin, with the main title as the film and the two short ones as extras:
 
-```
+```text
 Movies/
   Example Film (2024) {imdb-tt0000001}/
     Example Film (2024) {imdb-tt0000001}.mkv
@@ -111,7 +111,7 @@ everything, with a `report.json` that names the check, and `remux` exits 1 after
 **It reads only unscrambled DVD-Video.** Many commercial DVDs carry CSS scrambling. When
 dvd-to-plex finds a scrambled pack, it prints this and changes nothing:
 
-```
+```text
 This disc's video is scrambled. dvd-to-plex reads only unscrambled DVD-Video, so it stops here and changes nothing.
 ```
 
@@ -165,7 +165,7 @@ dvd-to-plex sample dvd-sample
 dvd-to-plex inspect dvd-sample
 ```
 
-```
+```text
 VIDEO_TS: dvd-sample/VIDEO_TS
 Standard: PAL
 Scrambled packs: 0 of 1467 checked
@@ -184,7 +184,7 @@ dvd-to-plex copy dvd-sample dvd-work
 dvd-to-plex remux dvd-work --titles 1,2,3 --prefer-audio de
 ```
 
-```
+```text
 title_01: ok -> dvd-work/out/title_01.mkv
 title_02: ok -> dvd-work/out/title_02.mkv
 title_03: ok -> dvd-work/out/title_03.mkv
@@ -211,7 +211,7 @@ The plugin drives the whole run for you: it inspects the disc, asks you which ti
 which are extras, runs each stage, and hands the subtitle chunks to its proofreader agent. Add it
 in Claude Code:
 
-```
+```text
 /plugin marketplace add agusgonzaleznic/dvd-to-plex
 /plugin install dvd-to-plex@dvd-to-plex
 ```
@@ -245,7 +245,7 @@ Which lines hold an error, and what it was, goes into a key folder outside the w
 `assemble` then scores every planted error. A chunk passes only if all of them were put right; one
 missed error fails the whole chunk, and the message names counts, never the lines:
 
-```
+```text
 title_01.s0 chunk 1: 3 of 3 controls failed; redo it one model up (review-prep --redo title_01.s0/1)
 ```
 

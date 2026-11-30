@@ -172,7 +172,7 @@ the folder and removes `name.json`, expecting exit 1 each time.
 A work folder is plain files. Apart from the library `name` fills, temporary folders and the key
 folder (section 7), nothing outside it is written.
 
-```
+```text
 WORK/
   VIDEO_TS/, copy.json     the copy of the disc, and name, size and SHA-256 of each file
   remux/<stem>/            report.json (checks, size and SHA-256 of the MKV); cut and intermediate
@@ -229,7 +229,7 @@ written. Only plain `inspect` can miss a pack that falls between samples.
 
 **On a hit** the command prints this sentence to stderr and exits with status 3:
 
-```
+```text
 This disc's video is scrambled. dvd-to-plex reads only unscrambled DVD-Video, so it stops here and changes nothing.
 ```
 
