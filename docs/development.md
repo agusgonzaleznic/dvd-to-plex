@@ -89,7 +89,7 @@ Nothing from a real disc belongs in the repository. `.gitignore` leaves out `VID
 
 ## Continuous integration
 
-Two workflows run on every pull request and every push to main, on macOS 15 for the tests. The jobs
+Three workflows run on every pull request and every push to main, on macOS 15 for the tests. The jobs
 live in shared reusable workflows, pinned to full commit SHAs with the release in a comment.
 
 | Workflow | Job | Check name | What it does |
@@ -99,6 +99,7 @@ live in shared reusable workflows, pinned to full commit SHAs with the release i
 | `ci.yml` | `check-version` | `Release / Check the version` | Pull requests only: fails a change to what ships unless the version is raised |
 | `ci.yml` | `release` | `Release` | Pushes to main only: see [Release on merge](#release-on-merge) |
 | `lint.yml` | `lint` | `Lint / actionlint`, `Lint / Verify action pins` | Lints the workflows and proves every action pin |
+| `markdown-lint.yml` | `markdown` | `Markdown / markdownlint` | Lints every Markdown file with the shared rules; not a required check |
 
 The main ruleset requires six of these checks, with the branch up to date: `Tests / Python 3.12`,
 `Tests / Python 3.13`, `Package build / Build sdist and wheel`, `Lint / actionlint`, `Lint / Verify
