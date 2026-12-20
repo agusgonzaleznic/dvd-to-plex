@@ -38,7 +38,9 @@ jobs:
       install-requirements: true
       requirements: requirements/runtime.txt
       brew-packages: ffmpeg dvdauthor
-      timeout-minutes: 30
+      # The limit also covers the wait for a macOS runner, which can pass 15 minutes when many
+      # macOS jobs start at once: such jobs were cancelled before running a single step.
+      timeout-minutes: 45
       test-command: .venv/bin/python -m unittest discover -s tests -v
 
   package:
